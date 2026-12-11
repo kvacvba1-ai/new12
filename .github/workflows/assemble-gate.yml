@@ -1,0 +1,57 @@
+name: Assemble temporary Gate map upload
+
+on:
+  push:
+    branches:
+      - port/gate-map-2026-12-11
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          ref: port/gate-map-2026-12-11
+          persist-credentials: true
+
+      - name: Assemble, clean, and verify Gate map
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat \
+            Resources/Maps/_Goobstation/gate.yml.part1 \
+            Resources/Maps/_Goobstation/gate.yml.part2 \
+            Resources/Maps/_Goobstation/gate.yml.part3 \
+            > Resources/Maps/_Goobstation/gate.yml
+
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("Resources/Maps/_Goobstation/gate.yml")
+          content = path.read_text(encoding="utf-8")
+          marker = "- proto: SpawnMobMouse\n"
+          if content.count(marker) != 1:
+              raise SystemExit(f"Expected exactly one mouse spawner, found {content.count(marker)}")
+          start = content.index(marker)
+          end = content.index("\n- proto:", start + len(marker)) + 1
+          content = content[:start] + content[end:]
+          path.write_text(content, encoding="utf-8", newline="\n")
+          PY
+
+          expected="681c9d2d7a920553386acc664a70362ea98a50cd"
+          actual="$(git hash-object Resources/Maps/_Goobstation/gate.yml)"
+          test "$actual" = "$expected"
+
+          rm Resources/Maps/_Goobstation/gate.yml.part1
+          rm Resources/Maps/_Goobstation/gate.yml.part2
+          rm Resources/Maps/_Goobstation/gate.yml.part3
+          rm .github/workflows/assemble-gate.yml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Port cleaned Gate station map"
+          git push origin HEAD:port/gate-map-2026-12-11
