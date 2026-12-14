@@ -86,6 +86,24 @@ def tile_references(text: str) -> set[str]:
     return result
 
 
+def validate_alias_parents(available_entities: set[str], available_tiles: set[str]) -> list[str]:
+    failures: list[str] = []
+    alias_files = (
+        (Path("Resources/Prototypes/_Goobstation/Entities/MapCompatibility/legacy_maps.yml"), available_entities),
+        (Path("Resources/Prototypes/_Goobstation/Tiles/map_compatibility.yml"), available_tiles),
+    )
+
+    for path, available in alias_files:
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            match = re.match(r"^  parent:\\s*([^\\s#]+)", line)
+            if match and match.group(1).strip("\\\"'") not in available:
+                failures.append(f"{path}: missing parent prototype {match.group(1)}")
+
+    return failures
+
+
 def main() -> int:
     maps = [path for path in changed_map_files() if path.is_file()]
     if not maps:
@@ -94,6 +112,7 @@ def main() -> int:
 
     available_entities = collect_prototypes("entity")
     available_tiles = collect_prototypes("tile")
+    parent_failures = validate_alias_parents(available_entities, available_tiles)
     failures: list[tuple[str, str, list[str]]] = []
 
     for path in maps:
@@ -119,7 +138,12 @@ def main() -> int:
         if missing_tiles:
             failures.append((str(path), "tile", missing_tiles))
 
-    if failures:
+    if parent_failures:
+        print("\\nInvalid compatibility alias parents:")
+        for failure in parent_failures:
+            print(f"  - {failure}")
+
+    if failures or parent_failures:
         for path, kind, missing in failures:
             print(f"\nMissing {kind} prototypes in {path}:")
             available = available_entities if kind == "entity" else available_tiles
