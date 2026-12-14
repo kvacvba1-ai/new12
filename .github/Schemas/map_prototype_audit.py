@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import difflib
 import os
 import re
 import subprocess
@@ -121,8 +122,11 @@ def main() -> int:
     if failures:
         for path, kind, missing in failures:
             print(f"\nMissing {kind} prototypes in {path}:")
+            available = available_entities if kind == "entity" else available_tiles
             for proto in missing:
-                print(f"  - {proto}")
+                candidates = difflib.get_close_matches(proto, sorted(available), n=3, cutoff=0.45)
+                suggestion = f" -> {', '.join(candidates)}" if candidates else ""
+                print(f"  - {proto}{suggestion}")
         return 1
 
     print("All referenced entity and tile prototypes exist in Resources/Prototypes.")
