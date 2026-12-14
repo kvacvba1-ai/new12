@@ -53,7 +53,7 @@ def changed_map_files() -> list[Path]:
         return sorted(Path("Resources/Maps").rglob("*.yml"))
 
     output = subprocess.check_output(
-        ["git", "diff", "--name-only", f"{base}...{head}", "--", "Resources/Maps"],
+        ["git", "diff", "--name-only", base, head, "--", "Resources/Maps"],
         text=True,
     )
     changed = [Path(name) for name in output.splitlines() if name.endswith((".yml", ".yaml"))]
