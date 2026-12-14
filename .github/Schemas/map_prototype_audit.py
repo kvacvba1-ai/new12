@@ -13,7 +13,7 @@ from pathlib import Path
 
 ENTITY_TYPE = re.compile(r"^( *)-\s*type:\s*entity\s*(?:#.*)?$")
 ENTITY_ID = re.compile(r"^( *)id:\s*([^\s#]+)")
-MAP_PROTO = re.compile(r"^\s*-\s*proto:\s*(.*?)\s*(?:#.*)?$", re.MULTILINE)
+MAP_PROTO = re.compile(r"^[ \t]*-[ \t]*proto:[ \t]*(.*?)[ \t]*(?:#.*)?$", re.MULTILINE)
 
 
 def collect_entity_prototypes() -> set[str]:
