@@ -11,9 +11,9 @@ import sys
 from pathlib import Path
 
 
-ENTITY_TYPE = re.compile(r"^( *)-\\s*type:\\s*entity\\s*(?:#.*)?$")
-ENTITY_ID = re.compile(r"^( *)id:\\s*([^\\s#]+)")
-MAP_PROTO = re.compile(r"^\\s*-\\s*proto:\\s*(.*?)\\s*(?:#.*)?$")
+ENTITY_TYPE = re.compile(r"^( *)-\s*type:\s*entity\s*(?:#.*)?$")
+ENTITY_ID = re.compile(r"^( *)id:\s*([^\s#]+)")
+MAP_PROTO = re.compile(r"^\s*-\s*proto:\s*(.*?)\s*(?:#.*)?$")
 
 
 def collect_entity_prototypes() -> set[str]:
@@ -83,7 +83,7 @@ def main() -> int:
 
     if failures:
         for path, missing in failures:
-            print(f"\\nMissing entity prototypes in {path}:")
+            print(f"\nMissing entity prototypes in {path}:")
             for proto in missing:
                 print(f"  - {proto}")
         return 1
