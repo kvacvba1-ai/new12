@@ -1,0 +1,1202 @@
+# Legacy map compatibility aliases for Glacier, ParkStation and Lavaland.
+# Each old prototype inherits from an available new12 equivalent.
+
+- type: entity
+  id: AirlockChiefJusticeLocked
+  parent: AirlockCommandLocked
+  abstract: false
+
+- type: entity
+  id: AirlockClerkGlassLocked
+  parent: AirlockLawyerGlassLocked
+  abstract: false
+
+- type: entity
+  id: AirlockClownLocked
+  parent: AirlockTheatreLocked
+  abstract: false
+
+- type: entity
+  id: AirlockCorpsmanGlassLocked
+  parent: AirlockMedicalGlassLocked
+  abstract: false
+
+- type: entity
+  id: AirlockCorpsmanLocked
+  parent: AirlockMedicalLocked
+  abstract: false
+
+- type: entity
+  id: AirlockExternalGlassShuttleGlacierFilled
+  parent: AirlockExternalGlassShuttleLocked
+  abstract: false
+
+- type: entity
+  id: AirlockExternalGlassShuttleShipyard
+  parent: AirlockExternalGlassShuttleLocked
+  abstract: false
+
+- type: entity
+  id: AirlockJusticeGlass
+  parent: AirlockCommandGlass
+  abstract: false
+
+- type: entity
+  id: AirlockMailGlassLocked
+  parent: AirlockServiceGlassLocked
+  abstract: false
+
+- type: entity
+  id: AirlockMaintSecurityLawyerLocked
+  parent: AirlockMaintLawyerLocked
+  abstract: false
+
+- type: entity
+  id: AirlockMantisLocked
+  parent: AirlockResearchDirectorLocked
+  abstract: false
+
+- type: entity
+  id: AirlockMimeLocked
+  parent: AirlockTheatreLocked
+  abstract: false
+
+- type: entity
+  id: AirlockMusicianLocked
+  parent: AirlockTheatreLocked
+  abstract: false
+
+- type: entity
+  id: AirlockParamedicGlassLocked
+  parent: AirlockMedicalGlassLocked
+  abstract: false
+
+- type: entity
+  id: AirlockProsecutorGlassLocked
+  parent: AirlockLawyerGlassLocked
+  abstract: false
+
+- type: entity
+  id: AirlockPsychologistLocked
+  parent: AirlockMedicalLocked
+  abstract: false
+
+- type: entity
+  id: AirlockRoboticsGlassLocked
+  parent: AirlockEngineeringGlassLocked
+  abstract: false
+
+- type: entity
+  id: AirlockSurgeryGlassLocked
+  parent: AirlockMedicalGlassLocked
+  abstract: false
+
+- type: entity
+  id: AsteroidAltRock
+  parent: AsteroidRock
+  abstract: false
+
+- type: entity
+  id: BlastDoorUnlinkedArmory
+  parent: BlastDoorEngineering
+  abstract: false
+
+- type: entity
+  id: BlastDoorUnlinkedRobotics
+  parent: BlastDoorEngineering
+  abstract: false
+
+- type: entity
+  id: BookSalvageEpistemicsRandom
+  parent: BookRandom
+  abstract: false
+
+- type: entity
+  id: ClothingHeadAreopagite
+  parent: ClothingHeadsetMagistrate
+  abstract: false
+
+- type: entity
+  id: ClothingHeadHelmetInsulated
+  parent: ClothingHeadHelmetCult
+  abstract: false
+
+- type: entity
+  id: ClothingHeadHoodBrown
+  parent: ClothingHeadBandBrown
+  abstract: false
+
+- type: entity
+  id: ClothingHeadPrisonGuard
+  parent: ClothingHeadEnvirohelmPrisonGuard
+  abstract: false
+
+- type: entity
+  id: ClothingHeadTechPriest
+  parent: ClothingHeadset
+  abstract: false
+
+- type: entity
+  id: ClothingNeckHeadphones
+  parent: ClothingMultipleHeadphones
+  abstract: false
+
+- type: entity
+  id: ClothingOuterChiefJustice
+  parent: ClothingOuterVest
+  abstract: false
+
+- type: entity
+  id: ClothingOuterCoatHyenhSweater
+  parent: ClothingOuterCoatGentle
+  abstract: false
+
+- type: entity
+  id: ClothingOuterCoatLettermanRed
+  parent: ClothingOuterCoatJacketLettermanRed
+  abstract: false
+
+- type: entity
+  id: ClothingOuterRobeBrown
+  parent: ClothingOuterNunRobe
+  abstract: false
+
+- type: entity
+  id: ClothingOuterRobeTechPriest
+  parent: ClothingOuterClownPriest
+  abstract: false
+
+- type: entity
+  id: ClothingOuterSuitAreopagite
+  parent: ClothingOuterSuitFire
+  abstract: false
+
+- type: entity
+  id: ClothingOuterWinterCoatLong
+  parent: ClothingOuterWinterCoat
+  abstract: false
+
+- type: entity
+  id: ClothingOuterWinterCoatMantis
+  parent: ClothingOuterWinterCoat
+  abstract: false
+
+- type: entity
+  id: ClothingOuterWinterCoatPlaid
+  parent: ClothingOuterWinterCoat
+  abstract: false
+
+- type: entity
+  id: ClothingOuterWinterMystagogue
+  parent: ClothingOuterWinterCoat
+  abstract: false
+
+- type: entity
+  id: ClothingUniformJumpskirtNurse
+  parent: ClothingUniformJumpskirtWeb
+  abstract: false
+
+- type: entity
+  id: ClothingUniformJumpsuitPrisonGuard
+  parent: ClothingUniformJumpsuitPrisoner
+  abstract: false
+
+- type: entity
+  id: ClothingUniformRat
+  parent: ClothingUniformRandom
+  abstract: false
+
+- type: entity
+  id: ComputerShipyard
+  parent: ComputerId
+  abstract: false
+
+- type: entity
+  id: ComputerShuttleMiningGlacier
+  parent: ComputerShuttleMiningLavaland
+  abstract: false
+
+- type: entity
+  id: CryogenicSleepUnitSpawnerPrisoner
+  parent: CryogenicSleepUnitSpawner
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconBoxing
+  parent: DefaultStationBeaconBrig
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconChiefJustice
+  parent: DefaultStationBeaconClinic
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconCorpsman
+  parent: DefaultStationBeaconCommand
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconExam
+  parent: DefaultStationBeaconEvac
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconJustice
+  parent: DefaultStationBeaconService
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconMailroom
+  parent: DefaultStationBeaconQMRoom
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconMantis
+  parent: DefaultStationBeacon
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconMetempsychosis
+  parent: DefaultStationBeaconTelecoms
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconProber
+  parent: DefaultStationBeaconAIPower
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconProsecutor
+  parent: DefaultStationBeaconAIPower
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconPsychologist
+  parent: DefaultStationBeaconPsychology
+  abstract: false
+
+- type: entity
+  id: DefaultStationBeaconVirology
+  parent: DefaultStationBeaconVox
+  abstract: false
+
+- type: entity
+  id: FoodLollipop
+  parent: FoodSnackLollypop
+  abstract: false
+
+- type: entity
+  id: GlimmerProber
+  parent: SlimePersonCube
+  abstract: false
+
+- type: entity
+  id: HandgunSafeSpawner
+  parent: RandomSatchelSpawner
+  abstract: false
+
+- type: entity
+  id: HatSpawner
+  parent: AltarSpawner
+  abstract: false
+
+- type: entity
+  id: HolopadCargoMail
+  parent: HolopadCargoMailroom
+  abstract: false
+
+- type: entity
+  id: HolopadEpistemicsMantis
+  parent: HolopadEngineeringMain
+  abstract: false
+
+- type: entity
+  id: HolopadEpistemicsOracle
+  parent: HolopadAiEntrance
+  abstract: false
+
+- type: entity
+  id: HolopadJusticeCJ
+  parent: HolopadBluespace
+  abstract: false
+
+- type: entity
+  id: HolopadJusticeClerk
+  parent: HolopadServiceClown
+  abstract: false
+
+- type: entity
+  id: HolopadJusticeProsecutor
+  parent: HolofanProjector
+  abstract: false
+
+- type: entity
+  id: HolopadSecurityCorpsman
+  parent: HolopadSecurityPerma
+  abstract: false
+
+- type: entity
+  id: KitchenDeepFryer
+  parent: KitchenReagentGrinder
+  abstract: false
+
+- type: entity
+  id: LockableButtonRobotics
+  parent: LockableButtonHydroponics
+  abstract: false
+
+- type: entity
+  id: LockerChiefJusticeFilled
+  parent: LockerChiefEngineerFilled
+  abstract: false
+
+- type: entity
+  id: LockerClerkFilled
+  parent: LockerChemistryFilled
+  abstract: false
+
+- type: entity
+  id: LockerForensicMantisFilled
+  parent: LockerBotanistFilled
+  abstract: false
+
+- type: entity
+  id: LockerParamedicFilledHardsuit
+  parent: LockerParamedicFilled
+  abstract: false
+
+- type: entity
+  id: LockerPsychologistFilled
+  parent: LockerPilotFilled
+  abstract: false
+
+- type: entity
+  id: LockerSurgeonFilled
+  parent: LockerWardenFilled
+  abstract: false
+
+- type: entity
+  id: MailTeleporter
+  parent: CargoMailTeleporter
+  abstract: false
+
+- type: entity
+  id: MountainRock
+  parent: IronRock
+  abstract: false
+
+- type: entity
+  id: MountainRockMining
+  parent: IronRockMining
+  abstract: false
+
+- type: entity
+  id: OilJarCorn
+  parent: OilJar
+  abstract: false
+
+- type: entity
+  id: Oracle
+  parent: MobCosmicOracle
+  abstract: false
+
+- type: entity
+  id: PlushieMothBartender
+  parent: PlushieLizardJobBartender
+  abstract: false
+
+- type: entity
+  id: PlushieMothRandom
+  parent: PlushieMoth
+  abstract: false
+
+- type: entity
+  id: PosterLegitSafetyMothBoH
+  parent: PosterLegitSafetyMothSSD
+  abstract: false
+
+- type: entity
+  id: PosterLegitSafetyMothGlimmer
+  parent: PosterLegitSafetyMothEpi
+  abstract: false
+
+- type: entity
+  id: PosterLegitSafetyMothPills
+  parent: PosterLegitSafetyMothEpi
+  abstract: false
+
+- type: entity
+  id: PosterLegitSafetyMothPoisoning
+  parent: PosterLegitSafetyMothPiping
+  abstract: false
+
+- type: entity
+  id: PosterMapGlacier
+  parent: PosterMapPillar
+  abstract: false
+
+- type: entity
+  id: PoweredLightBlueInterior
+  parent: PoweredLightPostSmallEmpty
+  abstract: false
+
+- type: entity
+  id: PoweredLightColoredRed
+  parent: PoweredlightRed
+  abstract: false
+
+- type: entity
+  id: PoweredLightPostSmallRed
+  parent: PoweredLightPostSmall
+  abstract: false
+
+- type: entity
+  id: PoweredSmallLightMaintenance
+  parent: PoweredLightPostSmallEmpty
+  abstract: false
+
+- type: entity
+  id: RailingCornerSmallDeltaV
+  parent: RailingCornerSmall
+  abstract: false
+
+- type: entity
+  id: RailingDeltaV
+  parent: Railing
+  abstract: false
+
+- type: entity
+  id: RandomBoards
+  parent: RandomBoard
+  abstract: false
+
+- type: entity
+  id: RandomRockSpawner
+  parent: RandomSpawner
+  abstract: false
+
+- type: entity
+  id: RifleSafeSpawner
+  parent: GrilleSpawner
+  abstract: false
+
+- type: entity
+  id: SalvageSeedSpawnerLow
+  parent: SalvageFleshSpawner
+  abstract: false
+
+- type: entity
+  id: SecureCabinetCE
+  parent: ShotGunCabinet
+  abstract: false
+
+- type: entity
+  id: SecureCabinetHoP
+  parent: SecurityCadetPDA
+  abstract: false
+
+- type: entity
+  id: SecureCabinetHoS
+  parent: ShotGunCabinet
+  abstract: false
+
+- type: entity
+  id: SecureCabinetLogistics
+  parent: SecurityCyberneticEyes
+  abstract: false
+
+- type: entity
+  id: SecureCabinetPsychologist
+  parent: SpawnPointPsychologist
+  abstract: false
+
+- type: entity
+  id: Shinai
+  parent: SignMail
+  abstract: false
+
+- type: entity
+  id: ShotgunSafeSpawner
+  parent: GhostBarSpawner
+  abstract: false
+
+- type: entity
+  id: SignConspiracyBoard
+  parent: SignCryo
+  abstract: false
+
+- type: entity
+  id: SignDirectionaCourt
+  parent: SignDirectionalCryo
+  abstract: false
+
+- type: entity
+  id: SignLastIdiot
+  parent: SignLaundromat
+  abstract: false
+
+- type: entity
+  id: SpawnMobArcticFoxSiobhan
+  parent: SpawnMobHierophant
+  abstract: false
+
+- type: entity
+  id: SpawnMobCMOPetSilvia
+  parent: SpawnMobShiva
+  abstract: false
+
+- type: entity
+  id: SpawnMobJusticePet
+  parent: SpawnMobMouse
+  abstract: false
+
+- type: entity
+  id: SpawnMobSecLaikaOrShiva
+  parent: SpawnMobShiva
+  abstract: false
+
+- type: entity
+  id: SuitStorageCorpsman
+  parent: SuitStorageSec
+  abstract: false
+
+- type: entity
+  id: SuitStorageSecDeltaV
+  parent: SuitStorageSec
+  abstract: false
+
+- type: entity
+  id: SuperweaponSafeSpawner
+  parent: NukeOpsWeaponSpawner
+  abstract: false
+
+- type: entity
+  id: TableWoodReinforced
+  parent: TableReinforced
+  abstract: false
+
+- type: entity
+  id: TorsoSkeleton
+  parent: ChestSkeleton
+  abstract: false
+
+- type: entity
+  id: ToySpawner
+  parent: ToySpawner90
+  abstract: false
+
+- type: entity
+  id: TrialTimer
+  parent: SignalTimer
+  abstract: false
+
+- type: entity
+  id: UniformJabroni
+  parent: UniformPrinter
+  abstract: false
+
+- type: entity
+  id: VendingMachineBoxingDrobe
+  parent: VendingMachineCargoDrobe
+  abstract: false
+
+- type: entity
+  id: VendingMachineCourierDrobe
+  parent: VendingMachineCargoDrobe
+  abstract: false
+
+- type: entity
+  id: VendingMachineMNKDrobe
+  parent: VendingMachineMediDrobe
+  abstract: false
+
+- type: entity
+  id: WarpPointBombing
+  parent: WarpPointBeacon
+  abstract: false
+
+- type: entity
+  id: WarpPointCourt
+  parent: WarpPoint
+  abstract: false
+
+- type: entity
+  id: WarpPointEngineering
+  parent: WardrobeEngineering
+  abstract: false
+
+- type: entity
+  id: WeaponTurretAI
+  parent: WeaponEnergyTurretAI
+  abstract: false
+
+- type: entity
+  id: WindoorSecureClerkLocked
+  parent: WindoorSecureCargoLocked
+  abstract: false
+
+- type: entity
+  id: AMEController
+  parent: AmeController
+  abstract: false
+
+- type: entity
+  id: AMEJar
+  parent: AmeJar
+  abstract: false
+
+- type: entity
+  id: AMEShielding
+  parent: AmeShielding
+  abstract: false
+
+- type: entity
+  id: AirlockChiefServiceSupervisorGlassLocked
+  parent: AirlockServiceGlassLocked
+  abstract: false
+
+- type: entity
+  id: AirlockChiefServiceSupervisorLocked
+  parent: AirlockServiceLocked
+  abstract: false
+
+- type: entity
+  id: AirlockExternalSalvageLocked
+  parent: AirlockExternalCargoLocked
+  abstract: false
+
+- type: entity
+  id: AirlockExternalScienceLocked
+  parent: AirlockExternalLocked
+  abstract: false
+
+- type: entity
+  id: AirlockMaintBrigLocked
+  parent: AirlockMaintSecLocked
+  abstract: false
+
+- type: entity
+  id: AirlockMaintCMOLocked
+  parent: AirlockMaintChiefMedicalOfficerLocked
+  abstract: false
+
+- type: entity
+  id: AirlockMaintCSSLocked
+  parent: AirlockMaintServiceLocked
+  abstract: false
+
+- type: entity
+  id: AirlockMaintHOSLocked
+  parent: AirlockMaintHeadOfSecurityLocked
+  abstract: false
+
+- type: entity
+  id: Bluespace5
+  parent: ClosetBluespace
+  abstract: false
+
+- type: entity
+  id: ClaymoreDulled
+  parent: Claymore
+  abstract: false
+
+- type: entity
+  id: ClothingEyesGlassesBeer
+  parent: ClothingEyesGlasses
+  abstract: false
+
+- type: entity
+  id: ClothingHeadHatBeretEng
+  parent: ClothingHeadHatBeret
+  abstract: false
+
+- type: entity
+  id: ClothingOuterCoatPirateBlack
+  parent: ClothingOuterCoatPirate
+  abstract: false
+
+- type: entity
+  id: ClothingOuterPurpleCoat
+  parent: ClothingOuterExplorerCoat
+  abstract: false
+
+- type: entity
+  id: ClothingUnderStockings_lpink
+  parent: ClothingStockingsDarkPink
+  abstract: false
+
+- type: entity
+  id: ClothingUnderboxer_briefs
+  parent: ClothingUnderwearBoxerShortsBriefs
+  abstract: false
+
+- type: entity
+  id: ClothingUnderbra_alt
+  parent: ClothingUndershirtBraAlt
+  abstract: false
+
+- type: entity
+  id: ClothingUnderian
+  parent: ClothingUndershirtBra
+  abstract: false
+
+- type: entity
+  id: ClothingUnderundershirt
+  parent: ClothingUndershirtBra
+  abstract: false
+
+- type: entity
+  id: ComputerCargoShuttle
+  parent: ComputerShuttle
+  abstract: false
+
+- type: entity
+  id: CrateFunBrass
+  parent: CrateFunPirate
+  abstract: false
+
+- type: entity
+  id: CrateFunInstruments
+  parent: CrateFunInstrumentsBrass
+  abstract: false
+
+- type: entity
+  id: CrateServiceReplacementColoredLights
+  parent: CrateServiceReplacementLights
+  abstract: false
+
+- type: entity
+  id: CrystalNormality
+  parent: CrystalGrey
+  abstract: false
+
+- type: entity
+  id: DrinkBeer
+  parent: DrinkBeerCan
+  abstract: false
+
+- type: entity
+  id: DrinkWaterJugX
+  parent: DrinkWaterJug
+  abstract: false
+
+- type: entity
+  id: FloorTileItemReinforced
+  parent: FloorTileItemSteel
+  abstract: false
+
+- type: entity
+  id: FloorTileItemSteelFull
+  parent: FloorTileItemSteel
+  abstract: false
+
+- type: entity
+  id: FloraTree02
+  parent: FloraTree
+  abstract: false
+
+- type: entity
+  id: FloraTree03
+  parent: FloraTree
+  abstract: false
+
+- type: entity
+  id: FloraTree04
+  parent: FloraTree
+  abstract: false
+
+- type: entity
+  id: FloraTree05
+  parent: FloraTree
+  abstract: false
+
+- type: entity
+  id: FloraTree06
+  parent: FloraTree
+  abstract: false
+
+- type: entity
+  id: FloraTreeLarge02
+  parent: FloraTreeLarge
+  abstract: false
+
+- type: entity
+  id: FoodBakedCookieFortune
+  parent: FoodCookieFortune
+  abstract: false
+
+- type: entity
+  id: FoodCondimentBottleSmallColdsauce
+  parent: FoodCondimentBottleColdsauce
+  abstract: false
+
+- type: entity
+  id: FoodCondimentBottleSmallHotsauce
+  parent: FoodCondimentBottleHotsauce
+  abstract: false
+
+- type: entity
+  id: FoodCondimentBottleSmallKetchup
+  parent: FoodCondimentBottleKetchup
+  abstract: false
+
+- type: entity
+  id: FoodCondimentBottleSmallVinegar
+  parent: FoodCondimentBottleVinegar
+  abstract: false
+
+- type: entity
+  id: FoodCondimentPacketFrostoil
+  parent: FoodCondimentPacketProtein
+  abstract: false
+
+- type: entity
+  id: FoodDonkpocketGondola
+  parent: FoodDonkpocketHonk
+  abstract: false
+
+- type: entity
+  id: FoodDonutBlumpkin
+  parent: FoodDonutBluePumpkin
+  abstract: false
+
+- type: entity
+  id: FoodDonutJellySlugcat
+  parent: FoodDonutJellyScurret
+  abstract: false
+
+- type: entity
+  id: FoodGumball
+  parent: Football
+  abstract: false
+
+- type: entity
+  id: GlimmerDeviceFrame
+  parent: GlimmerDevice
+  abstract: false
+
+- type: entity
+  id: HatBandBotany
+  parent: HatBand
+  abstract: false
+
+- type: entity
+  id: HatBandRed
+  parent: HatBand
+  abstract: false
+
+- type: entity
+  id: HyperlinkBookAlerts
+  parent: DrinkBooger
+  abstract: false
+
+- type: entity
+  id: HyperlinkBookAnomaliesArtifacts
+  parent: PinpointerArtifact
+  abstract: false
+
+- type: entity
+  id: HyperlinkBookAtmos
+  parent: BlinkBook
+  abstract: false
+
+- type: entity
+  id: HyperlinkBookGlimmer
+  parent: DrinkBooger
+  abstract: false
+
+- type: entity
+  id: HyperlinkBookProcedure
+  parent: DrinkBooger
+  abstract: false
+
+- type: entity
+  id: HyperlinkBookShuttle
+  parent: AirlockShuttle
+  abstract: false
+
+- type: entity
+  id: HyperlinkBookSpaceLaw
+  parent: BookSpaceLaw
+  abstract: false
+
+- type: entity
+  id: KatanaDulled
+  parent: Katana
+  abstract: false
+
+- type: entity
+  id: LockerChiefServiceSupervisorFilled
+  parent: LockerChiefEngineerFilled
+  abstract: false
+
+- type: entity
+  id: LockerEpistemicsFilled
+  parent: LockerChemistryFilled
+  abstract: false
+
+- type: entity
+  id: LockerMystagogueFilled
+  parent: LockerNanorepFilled
+  abstract: false
+
+- type: entity
+  id: MagazineBoxAntiMaterial
+  parent: MagazineBoxAntiMateriel
+  abstract: false
+
+- type: entity
+  id: MicroLaserStockPart
+  parent: BaseStockPart
+  abstract: false
+
+- type: entity
+  id: OilJarGhee
+  parent: OilJar
+  abstract: false
+
+- type: entity
+  id: PaintingLois
+  parent: PaintingBase
+  abstract: false
+
+- type: entity
+  id: PosterContrabandBustyBackdoorExoBabes6
+  parent: PosterContrabandBustyBackdoorXenoBabes6
+  abstract: false
+
+- type: entity
+  id: PosterLegitDontPanic
+  parent: PosterLegitIan
+  abstract: false
+
+- type: entity
+  id: PosterLegitNoTouching
+  parent: PosterLegitGoobWatching
+  abstract: false
+
+- type: entity
+  id: PosterMapParkStation
+  parent: PosterMapWaystation
+  abstract: false
+
+- type: entity
+  id: PosterParlourFive
+  parent: PosterBroken
+  abstract: false
+
+- type: entity
+  id: PosterParlourFour
+  parent: PosterMapMoose
+  abstract: false
+
+- type: entity
+  id: PosterParlourOne
+  parent: PosterBroken
+  abstract: false
+
+- type: entity
+  id: PosterParlourSeven
+  parent: PosterBroken
+  abstract: false
+
+- type: entity
+  id: PosterParlourSix
+  parent: PosterMapSplit
+  abstract: false
+
+- type: entity
+  id: PosterParlourThree
+  parent: PosterBroken
+  abstract: false
+
+- type: entity
+  id: PosterParlourTwo
+  parent: PosterMapMoose
+  abstract: false
+
+- type: entity
+  id: PoweredlightBlueInterior
+  parent: PoweredLightPostSmallEmpty
+  abstract: false
+
+- type: entity
+  id: PoweredlightColoredRed
+  parent: PoweredlightRed
+  abstract: false
+
+- type: entity
+  id: ScanningModuleStockPart
+  parent: MicroManipulatorStockPart
+  abstract: false
+
+- type: entity
+  id: SignAtmosMinsky
+  parent: SignAtmos
+  abstract: false
+
+- type: entity
+  id: SignChemistry1
+  parent: SignChem
+  abstract: false
+
+- type: entity
+  id: SignHydro2
+  parent: SignHydro1
+  abstract: false
+
+- type: entity
+  id: SignHydro3
+  parent: SignHydro1
+  abstract: false
+
+- type: entity
+  id: SignMinerDock
+  parent: SignShipDock
+  abstract: false
+
+- type: entity
+  id: SignSec
+  parent: SignSecure
+  abstract: false
+
+- type: entity
+  id: SolarAssemblyPart
+  parent: SolarAssembly
+  abstract: false
+
+- type: entity
+  id: SpawnMobLizardLois
+  parent: SpawnMobLizard
+  abstract: false
+
+- type: entity
+  id: SpawnMobPunpun
+  parent: SpawnMobMonkey
+  abstract: false
+
+- type: entity
+  id: SpawnMobSlugTerrance
+  parent: SpawnMobSlime
+  abstract: false
+
+- type: entity
+  id: SupersynthNyanotrasenPersonalAI
+  parent: PersonalAI
+  abstract: false
+
+- type: entity
+  id: ToyMcgriff
+  parent: ToyFigurineSkeleton
+  abstract: false
+
+- type: entity
+  id: VehicleKeyPussyWagon
+  parent: VehicleKeyPussywagon
+  abstract: false
+
+- type: entity
+  id: VendingMachineRepDrobe
+  parent: VendingMachineSecDrobe
+  abstract: false
+
+- type: entity
+  id: VendingMachineUnderwear
+  parent: VendingMachineCargoDrobe
+  abstract: false
+
+- type: entity
+  id: WeaponLaserPv3Compact
+  parent: WeaponLaserPv3
+  abstract: false
+
+- type: entity
+  id: WeaponLaserPv3Mini
+  parent: WeaponLaserSvalinn
+  abstract: false
+
+- type: entity
+  id: WeaponPistolK12Mini
+  parent: WeaponPistolViper
+  abstract: false
+
+- type: entity
+  id: WeaponSubMachineGunK12Compact
+  parent: WeaponSubMachineGunC20r
+  abstract: false
+
+- type: entity
+  id: WindoorArmoryLocked
+  parent: WindoorSecureArmoryLocked
+  abstract: false
+
+- type: entity
+  id: WindoorBrigLocked
+  parent: WindoorBarLocked
+  abstract: false
+
+- type: entity
+  id: WindoorCommandLocked
+  parent: WindoorSecureCommandLocked
+  abstract: false
+
+- type: entity
+  id: WindoorMedicalLocked
+  parent: WindoorSecureMedicalLocked
+  abstract: false
+
+- type: entity
+  id: WindoorScienceLocked
+  parent: WindoorSecureScienceLocked
+  abstract: false
+
+- type: entity
+  id: WindoorSecurityLocked
+  parent: WindoorSecureSecurityLocked
+  abstract: false
+
+- type: entity
+  id: XenoAISpawner
+  parent: SpawnMobXeno
+  abstract: false
+
+- type: entity
+  id: chem_dispenser
+  parent: ChemDispenser
+  abstract: false
+
+- type: entity
+  id: chem_master
+  parent: ChemMaster
+  abstract: false
+
+- type: entity
+  id: lantern
+  parent: Lantern
+  abstract: false
+
+- type: entity
+  id: soda_dispenser
+  parent: SodaDispenser
+  abstract: false
+
+- type: entity
+  id: BorgModuleAdvancedTreatment
+  parent: BorgModuleAdvancedTopical
+  abstract: false
+
+- type: entity
+  id: HonkerChassis
+  parent: HonkerHarness
+  abstract: false
+
+- type: entity
+  id: HandheldHealthAnalyzerUnpowered
+  parent: HandheldHealthAnalyzer
+  abstract: false
+
+- type: entity
+  id: ToySkeleton
+  parent: ToyFigurineSkeleton
+  abstract: false
