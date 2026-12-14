@@ -6,6 +6,7 @@ on:
     paths:
       - "Resources/Maps/**/*.yml"
       - ".github/Schemas/map_prototype_audit.py"
+      - ".github/workflows/map-prototype-audit.yml"
 
 jobs:
   audit:
