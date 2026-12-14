@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Check entity prototype references in changed map files."""
+"""Check entity and tile prototype references in changed map files."""
 
 from __future__ import annotations
 
@@ -11,13 +11,16 @@ import sys
 from pathlib import Path
 
 
-ENTITY_TYPE = re.compile(r"^( *)-\s*type:\s*entity\s*(?:#.*)?$")
-ENTITY_ID = re.compile(r"^( *)id:\s*([^\s#]+)")
 MAP_PROTO = re.compile(r"^[ \t]*-[ \t]*proto:[ \t]*(.*?)[ \t]*(?:#.*)?$", re.MULTILINE)
+TILE_REF = re.compile(r"^[ \t]+[0-9]+:[ \t]*([^ \t#]+)")
 
 
-def collect_entity_prototypes() -> set[str]:
+def collect_prototypes(prototype_type: str) -> set[str]:
     result: set[str] = set()
+    type_pattern = re.compile(
+        rf"^( *)-[ \t]*type:[ \t]*{re.escape(prototype_type)}[ \t]*(?:#.*)?$"
+    )
+    id_pattern = re.compile(r"^( *)id:[ \t]*([^ \t#]+)")
 
     for path in Path("Resources/Prototypes").rglob("*"):
         if path.suffix not in {".yml", ".yaml"} or not path.is_file():
@@ -25,7 +28,7 @@ def collect_entity_prototypes() -> set[str]:
 
         lines = path.read_text(encoding="utf-8-sig").splitlines()
         for index, line in enumerate(lines):
-            match = ENTITY_TYPE.match(line)
+            match = type_pattern.match(line)
             if not match:
                 continue
 
@@ -37,7 +40,7 @@ def collect_entity_prototypes() -> set[str]:
                         break
 
                     if indent == base_indent + 2:
-                        id_match = ENTITY_ID.match(candidate)
+                        id_match = id_pattern.match(candidate)
                         if id_match and len(id_match.group(1)) == base_indent + 2:
                             result.add(id_match.group(2).strip("\"'"))
 
@@ -63,36 +66,66 @@ def changed_map_files() -> list[Path]:
     return list(dict.fromkeys(changed))
 
 
+def tile_references(text: str) -> set[str]:
+    result: set[str] = set()
+    in_tilemap = False
+
+    for line in text.splitlines():
+        if line == "tilemap:":
+            in_tilemap = True
+            continue
+
+        if in_tilemap:
+            if line and not line.startswith((" ", "\t")):
+                break
+            match = TILE_REF.match(line)
+            if match:
+                result.add(match.group(1).strip("\"'"))
+
+    return result
+
+
 def main() -> int:
     maps = [path for path in changed_map_files() if path.is_file()]
     if not maps:
         print("No changed map YAML files to audit.")
         return 0
 
-    available = collect_entity_prototypes()
-    failures: list[tuple[str, list[str]]] = []
+    available_entities = collect_prototypes("entity")
+    available_tiles = collect_prototypes("tile")
+    failures: list[tuple[str, str, list[str]]] = []
 
     for path in maps:
         text = path.read_text(encoding="utf-8-sig")
-        referenced = set()
-        for match in MAP_PROTO.finditer(text):
-            proto = match.group(1).strip().strip("\"'")
-            if proto and proto.lower() not in {"null", "~"}:
-                referenced.add(proto)
+        entity_refs = {
+            match.group(1).strip().strip("\"'")
+            for match in MAP_PROTO.finditer(text)
+            if match.group(1).strip().strip("\"'") and match.group(1).strip().strip("\"'").lower() not in {"null", "~"}
+        }
+        tile_refs = tile_references(text)
 
-        missing = sorted(referenced - available)
-        print(f"{path}: {len(referenced)} unique entity prototypes; {len(missing)} missing.")
-        if missing:
-            failures.append((str(path), missing))
+        missing_entities = sorted(entity_refs - available_entities)
+        missing_tiles = sorted(tile_refs - available_tiles)
+
+        print(
+            f"{path}: {len(entity_refs)} entity prototypes "
+            f"({len(missing_entities)} missing); {len(tile_refs)} tile prototypes "
+            f"({len(missing_tiles)} missing)."
+        )
+
+        if missing_entities:
+            failures.append((str(path), "entity", missing_entities))
+        if missing_tiles:
+            failures.append((str(path), "tile", missing_tiles))
 
     if failures:
-        for path, missing in failures:
-            print(f"\nMissing entity prototypes in {path}:")
+        for path, kind, missing in failures:
+            print(f"\nMissing {kind} prototypes in {path}:")
             for proto in missing:
                 print(f"  - {proto}")
         return 1
 
-    print("All referenced entity prototypes exist in Resources/Prototypes.")
+    print("All referenced entity and tile prototypes exist in Resources/Prototypes.")
     return 0
 
 
