@@ -56,7 +56,11 @@ def changed_map_files() -> list[Path]:
         ["git", "diff", "--name-only", f"{base}...{head}", "--", "Resources/Maps"],
         text=True,
     )
-    return [Path(name) for name in output.splitlines() if name.endswith((".yml", ".yaml"))]
+    changed = [Path(name) for name in output.splitlines() if name.endswith((".yml", ".yaml"))]
+    lavaland_roots = (Path("Resources/Maps/Lavaland"), Path("Resources/Maps/_Lavaland"))
+    for root in lavaland_roots:
+        changed.extend(sorted(root.rglob("*.yml")))
+    return list(dict.fromkeys(changed))
 
 
 def main() -> int:
