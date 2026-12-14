@@ -1,10 +1,6 @@
 # Legacy map tile aliases for Glacier, ParkStation and Lavaland.
 
 - type: tile
-  id: PlatingBurnt
-  parent: PlatingDamaged
-
-- type: tile
   id: FloorAsteroidCoarseSand0
   parent: FloorAsteroidSand
 
@@ -35,3 +31,7 @@
 - type: tile
   id: FloorBedrock
   parent: FloorAsteroidTile
+
+- type: tile
+  id: PlatingBurnt
+  parent: PlatingDamaged
