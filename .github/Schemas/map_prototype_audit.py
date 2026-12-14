@@ -97,8 +97,8 @@ def validate_alias_parents(available_entities: set[str], available_tiles: set[st
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8-sig").splitlines():
-            match = re.match(r"^  parent:\\s*([^\\s#]+)", line)
-            if match and match.group(1).strip("\\\"'") not in available:
+            match = re.match(r"^  parent:\s*([^\s#]+)", line)
+            if match and match.group(1).strip("\"'") not in available:
                 failures.append(f"{path}: missing parent prototype {match.group(1)}")
 
     return failures
@@ -139,7 +139,7 @@ def main() -> int:
             failures.append((str(path), "tile", missing_tiles))
 
     if parent_failures:
-        print("\\nInvalid compatibility alias parents:")
+        print("\nInvalid compatibility alias parents:")
         for failure in parent_failures:
             print(f"  - {failure}")
 
