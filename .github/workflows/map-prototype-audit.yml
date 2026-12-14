@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: Map entity prototype audit
+on:
+  pull_request:
+    paths:
+      - "Resources/Maps/**/*.yml"
+      - ".github/Schemas/map_prototype_audit.py"
+
+jobs:
+  audit:
+    name: Audit changed map entity prototypes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare map references with entity prototypes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 .github/Schemas/map_prototype_audit.py
