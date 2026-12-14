@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - "Resources/Maps/**/*.yml"
+      - "Resources/Prototypes/**/*.yml"
       - ".github/Schemas/map_prototype_audit.py"
       - ".github/workflows/map-prototype-audit.yml"
 
