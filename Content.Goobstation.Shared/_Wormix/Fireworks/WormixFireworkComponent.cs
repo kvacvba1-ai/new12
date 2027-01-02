@@ -32,7 +32,9 @@ public enum WormixFireworkStyle : byte
 public sealed partial class WormixFireworkComponent : Component
 {
     public const float DefaultFuseDuration = 10f;
-    public const float FlightDuration = 1.36f;
+
+    // Matches the 1.704-second launch recording so the audio ends at the visual burst.
+    public const float FlightDuration = 1.704f;
 
     [DataField(required: true)]
     public WormixFireworkStyle Style = WormixFireworkStyle.RedPeony;
