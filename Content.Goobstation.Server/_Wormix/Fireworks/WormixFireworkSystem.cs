@@ -38,6 +38,10 @@ public sealed partial class WormixFireworkSystem : EntitySystem
         "WormixFireworkCrackle",
         AudioParams.Default.WithVolume(-14f).WithVariation(0.08f));
 
+    private static readonly SoundSpecifier GoatBurstSound = new SoundCollectionSpecifier(
+        "WormixFireworkBurst",
+        AudioParams.Default.WithVolume(-14f).WithVariation(0.08f));
+
     private static readonly SoundSpecifier KingSequenceSound = new SoundPathSpecifier(
         "/Audio/_Wormix/Fireworks/king_battery_sequence.ogg",
         AudioParams.Default.WithVolume(-17f));
@@ -142,7 +146,7 @@ public sealed partial class WormixFireworkSystem : EntitySystem
                 for (var shot = 0; shot < 6; shot++)
                 {
                     var shotBurstAt = volleyAt + flightDuration + shot * 0.085f;
-                    ScheduleSound(shotBurstAt, audioCoordinates, BurstSound);
+                    ScheduleSound(shotBurstAt, audioCoordinates, GoatBurstSound);
                 }
 
                 var finalBurstAt = volleyAt + flightDuration + 5 * 0.085f;
